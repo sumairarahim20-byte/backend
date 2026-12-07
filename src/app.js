@@ -32,14 +32,24 @@ export function createApp({ mountNotFound = true } = {}) {
     })
   );
 
-  const allowedOrigins = new Set(
-    [
-      ...env.frontendUrl.split(',').map((o) => o.trim()),
-      env.appUrl,
-    ].filter(Boolean)
-  );
+  // const allowedOrigins = new Set(
+  //   [
+  //     ...env.frontendUrl.split(',').map((o) => o.trim()),
+  //     env.appUrl,
+  //   ].filter(Boolean)
+  // );
+///////////////////
+const allowedOrigins = new Set(
+  [
+    ...env.frontendUrl.split(',').map((o) => o.trim()),
+    env.appUrl,
+  ]
+    .filter(Boolean)
+    .map((origin) => origin.replace(/\/+$/, ''))
+);
+////////////////////////
 
-  app.use(
+app.use(
     cors((req, callback) => {
       const origin = req.header('Origin');
       if (!origin) {
