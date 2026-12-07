@@ -72,6 +72,15 @@ export function createApp({ mountNotFound = true } = {}) {
   app.use(noSqlSanitizer);
   app.use('/api', generalApiLimiter);
 
+  app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to Sahulat Backend API',
+    status: 'running',
+    health: '/api/health'
+  });
+});
+
   app.get('/api/health', (_req, res) => {
     res.json({
       success: true,
